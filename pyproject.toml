@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tvheadend-mcp"
+version = "0.1.0"
+description = "MCP server that lets an AI agent run a Tvheadend DVR — channels, EPG search and DVR scheduling over the Tvheadend HTTP API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "PanfurWare LLC" },
+]
+keywords = ["mcp", "model-context-protocol", "tvheadend", "dvr", "epg", "iptv"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "mcp>=1.2,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/panfurware/tvheadend-mcp"
+
+[project.scripts]
+tvheadend-mcp = "tvheadend_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tvheadend_mcp"]
+
+[tool.hatch.build.targets.sdist]
+packages = ["src/tvheadend_mcp"]
